@@ -1,0 +1,240 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #9d9d9d;
+  color: #2C1A03;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  width: 100%;
+  background-color: #C0392B;
+  padding: 28px 20px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 6px;
+  background: repeating-linear-gradient( 90deg,#F4C300 0 28px, #922B21 28px 32px);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  letter-spacing: 3px;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+header p {
+  color: #F4C300;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 4px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+main {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px 16px 40px;
+}
+
+.card {
+  background-color: #e0e0e075;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(44, 26, 14, 0.10);
+  padding: 32px 28px;
+  margin-top: 28px;
+}
+
+.card h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  color: #C0392B;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #F0E9DF;
+  padding-bottom: 10px;
+}
+
+.campo {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5A4033;
+  margin-bottom: 6px;
+}
+
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #F0E9DF;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: #2C1A03;
+  background-color: #FFF8EE;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select:focus,
+input[type="number"]:focus {
+  border-color: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button {
+  flex: 1;
+  padding: 13px 10px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(44, 26, 14, 0.18);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+#btn-calcular {
+  background-color: #F4C300;
+  color: #2C1A03;
+}
+
+#btn-calcular:hover {
+  filter: brightness(1.08);
+}
+
+#btn-limpar {
+  background-color: #F0E9DF;
+  color: 5A4033;
+}
+
+#btn-limpar:hover {
+  filter: brightness(0.93);
+}
+
+.erro {
+  display: none;
+  background: #fdecea;
+  border-left: 4px solid #C0392B;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: #922B21;
+  font-weight: 500;
+  margin-top: 14px;
+}
+
+.erro.visivel {
+  display: block;
+}
+
+#resultado {
+  display: none;
+  background-color: #C0392B;
+  border-radius: 14px;
+  padding: 24px 22px;
+  margin-top: 24px;
+  color: #FFFFFF;
+}
+
+#resultado.visivel {
+  display: block;
+}
+
+#resultado h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1.5px;
+  color: #F4C300;
+  margin-bottom: 16px;
+}
+
+.linha-resultado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+
+.linha-resultado:last-child {
+  border-bottom: none;
+}
+
+.linha-resultado span:first-child {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.linha-resultado span:last-child {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.linha-total span:first-child {
+  color: #F4C300;
+}
+
+.linha-total span:last-child {
+  font-size: 1.3rem;
+  color: #F4C300;
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .botoes {
+    flex-direction: column;
+  }
+}
